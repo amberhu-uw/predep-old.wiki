@@ -10,4 +10,10 @@ Although not enforced, this guide is based around the following folder structure
 
 [INSERT DIAGRAM HERE]
 
+## Building
+
+We use CMake, which generates native project build files. It's cool look it up. I can write a decent intro to using CMake if need be
+
+If you're building on a remote system for the first time, you probably have `ccmake` which is a command line tool that emulates the GUI version of CMake, the command line argument is the build directory, so be sure to not just put in the current directory
+
 
