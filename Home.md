@@ -2,7 +2,7 @@ This will be pretty hit or miss notes for now
 
 ## Platforms
 
-Right now, we are testing on Windows and CentOS Linux
+Right now, we are testing on Windows and CentOS Linux. I'd test on Mac, but I don't own one. If there's anyone interested in running our test suite (once we have one) on a mac, feel free to post an issue. CentOS is the only Linux distro I have readily available to test on, but it's not necessarily the one I want to deploy on. Similar situation here for people who could test on Debian, Ubuntu, etc.
 
 ## Folder Structure
 
