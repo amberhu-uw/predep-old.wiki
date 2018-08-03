@@ -18,4 +18,6 @@ We use CMake, which generates native project build files. It's cool look it up. 
 
 If you're building on a remote system for the first time, you probably have `ccmake` which is a command line tool that emulates the GUI version of CMake, the command line argument is the build directory, so be sure to not just put in the current directory
 
+## Parser
 
+The parser is hand rolled, roughly based on the parser from the LLVM Kaleidoscope tutorial (I know, I know, I edited it a bunch to use _better_ style)
