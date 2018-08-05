@@ -25,3 +25,39 @@ prop Post for Sum(i32 a, i32 b) -> i32 res {
   res = a + b
 }
 ```
+or for one-line properties
+```
+prop Post for Sum(i32 a, i32 b) -> i32 res: res = a + b;
+```
+
+That's trivial, let's try something a little more interesting. Scaling by a random number > 1
+
+```
+fn scaleUpRand(i32 in) -> i32 {
+  return in * rand(2, 100);
+}
+```
+
+Let's say we want to know that our number increased as a result of this operation
+
+```
+prop Bigger(self, i32 other) {
+  self > other
+}
+```
+
+Now what we *could* do is use `Bigger` in the `Post` property like we did before,
+
+```
+prop Post for scaleUpRand(i32 in) -> i32 res {
+  res.Bigger(in)
+}
+```
+
+...or we can actually embed the property into the method signature like so
+
+```
+fn scaleUpRand(i32 in) -> i32 : Bigger(in) {
+  return in * rand(2, 100);
+}
+```
