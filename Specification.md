@@ -6,7 +6,9 @@ Right now this is just going to be mostly example code to get this out here
 
 # Purpose
 
-Dep has one clear goal: if it compiles, it has been proven correct! The author adds "properties" to methods and classes that specify preconditions, postconditions, and representation invariants. With this information Dep can prove at compile time that all of your code meets these specifications.
+Dep has one clear goal: if it compiles, it has been proven correct! 
+
+The author adds "properties" to methods and classes that specify preconditions, postconditions, and representation invariants. With this information Dep can prove at compile time that all of your code meets these specifications.
 
 # Properties
 
@@ -21,10 +23,14 @@ fn sum(i32 left, i32 right) -> i32 {
 We can define what properties about the result will always be true, by defining the postcondition of `sum()`. The postcondition can always be defined using the `Post` property
 
 ```
-prop Post for Sum(i32 a, i32 b) -> i32 res {
+prop Post for sum(i32 a, i32 b) -> i32 res {
   res = a + b
 }
 ```
+The contents of properties is a list of compile-time assertions. Each of these assertions must be guaranteed to be true when the property is used. Here, post is used at the end of the `sum()` function, so this assertion must be true at the end.
+
+Note, **properties never generate any run-time code**. This is a core principle of the language. You get all of the benefits of proving your code correct without ever having to create one. 
+
 or for one-line properties
 ```
 prop Post for Sum(i32 a, i32 b) -> i32 res: res = a + b;
