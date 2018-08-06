@@ -14,7 +14,7 @@ The author adds "properties" to methods and classes that specify preconditions, 
 
 How do these work? Take this function that returns the sum of its arguments
 
-```
+```rust
 fn sum(i32 left, i32 right) -> i32 {
   return left + right;
 }
