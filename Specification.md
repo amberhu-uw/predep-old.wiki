@@ -12,6 +12,8 @@ The author adds "properties" to methods and classes that specify preconditions, 
 
 # Properties
 
+## Function Contracts
+
 How do these work? Take this function that returns the sum of its arguments
 
 ```rust
@@ -59,6 +61,20 @@ fn scaleUpRand(i32 in) -> i32 : Bigger(in) {
 Note, the compiler can recognize that because the minimum value that `rand(2,100)` returns is 2, then then minimum value returned is `in*2`. Because `in*2 > in`, it can guarantee at compile time that the return value is bigger than the input!
 
 You may also be saying, "Wait, I thought Bigger takes two arguments, you only gave one...". When we defined `Bigger` the first argument was named `self` which is a special keyword making this property like a method, it infers the first argument is the value it is being defined for (e.g. the return value)
+
+## Typestate
+
+Properties can also be applied to normal variable decalarations
+
+```rust
+int i = 5;
+int j : Bigger(i) = 10;
+//^^ OK
+j = 15;
+//^^ Still OK
+//j = 0;
+//^^ Causes compile time error, j defies type property Bigger(i)
+```
 
 ## Pre-Dep vs Dep
 
