@@ -20,21 +20,17 @@ fn sum(i32 left, i32 right) -> i32 {
 }
 ```
 
-We can define what properties about the result will always be true, by defining the postcondition of `sum()`. The postcondition can always be defined using the `Post` property
+We can define what properties about the result will always be true, by defining the postcondition of `sum()`. This is just a change to the method signature by adding a "property" to the return value. See that `: Sum(a,b)` after the return type? The colon operator means the following things are properties of this value. In this case, `Sum(a,b)` is a built-in property that means that this value (the one being returned) must be equivalent to the sum of its two arguments 
 
-```
-prop Post for sum(i32 a, i32 b) -> i32 res {
-  res = a + b
+```rust
+fn sum(i32 a, i32 b) -> i32 : Sum(a,b) {
+//                          ^^^^^^^^^^
+  return a + b;
 }
 ```
-The contents of properties is a list of compile-time assertions. Each of these assertions must be guaranteed to be true when the property is used. Here, post is used at the end of the `sum()` function, so this assertion must be true at the end.
 
 Note, **properties never generate any run-time code**. This is a core principle of the language. You get all of the benefits of proving your code correct without ever having to create one. 
 
-or for one-line properties
-```
-prop Post for Sum(i32 a, i32 b) -> i32 res: res = a + b;
-```
 
 That's trivial, let's try something a little more interesting. Scaling by a random number > 1
 
