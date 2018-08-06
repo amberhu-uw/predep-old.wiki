@@ -34,7 +34,7 @@ Note, **properties never generate any run-time code**. This is a core principle 
 
 That's trivial, let's try something a little more interesting. Scaling by a random number > 1
 
-```
+```rust
 fn scaleUpRand(i32 in) -> i32 {
   return in * rand(2, 100);
 }
@@ -42,27 +42,21 @@ fn scaleUpRand(i32 in) -> i32 {
 
 Let's say we want to know that our number increased as a result of this operation
 
-```
+```rust
 prop Bigger(self, i32 other) {
   self > other
 }
 ```
 
-Now what we *could* do is use `Bigger` in the `Post` property like we did before,
+Now we can embed this property into our method signature like before
 
-```
-prop Post for scaleUpRand(i32 in) -> i32 res {
-  res.Bigger(in)
-}
-```
-
-...or we can actually embed the property into the method signature like so
-
-```
+```rust
 fn scaleUpRand(i32 in) -> i32 : Bigger(in) {
   return in * rand(2, 100);
 }
 ```
+
+Note, the compiler can recognize that because the minimum value that `rand(2,100)` returns is 2, then then minimum value returned is `in*2`. Because `in*2 > in`, it can guarantee at compile time that the return value is bigger than the input!
 
 ## Pre-Dep vs Dep
 
