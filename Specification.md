@@ -10,6 +10,47 @@ Dep has one clear goal: if it compiles, it has been proven correct!
 
 The author adds "properties" to methods and classes that specify preconditions, postconditions, and representation invariants. With this information Dep can prove at compile time that all of your code meets these specifications.
 
+# Hello World
+
+```rust
+fn main() {
+  println!("Hello, World!");
+}
+```
+
+ * `fn` starts a function
+ * Curly braces around the function body (C/Java style)
+ * The `println!()` function is a macro, which is why it ends with a `!`
+
+# Basic Syntax
+
+## Variables
+
+In Dep, declare a new variable like so
+
+```rust
+int num = 401;
+```
+
+It contains:
+ * Type 
+ * Name 
+ * Initial value (optional)
+
+Dep has the usual primitive types `int`, `long`, `float`, `double`
+
+Primitives all lowercase, but all user defined types like `String` and `Vec` must start with UpperCase
+
+## Functions
+
+```rust
+fn sum(int i, int j) -> int {
+  return i + j;
+}
+```
+
+
+
 # Properties
 
 ## Function Contracts
@@ -76,7 +117,7 @@ j = 15;
 //^^ Causes compile time error, j defies type property Bigger(i)
 ```
 
-## Pre-Dep vs Dep
+# Pre-Dep vs Dep
 
 What's the whole deal with this Pre-Dep business? Basically, I'm not 100% set on the semantics and syntax of the language, and some things are so in-flux that I'm not confident I can describe a "beta" form of the language and then just make small changes. More like I need to make an "alpha" of the language (Pre-Dep) , and then decide for real on some of the semantics which will get finalized and become the Dep language.
 
