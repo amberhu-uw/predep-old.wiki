@@ -172,9 +172,11 @@ prop Sorted(Vec<int> self) {
 
 The way we can read this is "Sorted is a property of Vec<int>, where for every e & f adjacent to each other, e is less than f"
 
-You may be saying, "hold on, you said that no runtime code is executed by properties, but this one has a for loop!" You are correct that there is a for loop, using the `forall` syntax, the same as if you would define an iterator loop in a real Dep function. However, there is a key difference. 
+You may be saying, "hold on, you said that no runtime code is executed by properties, but this one has a for loop!" You are correct that there is a for loop, however, there are two key differences.
 
-The function returning an iterator in this case is `self.AdjPair()`. Notice the UpperCase on the method. This means that the method is also a property! The definition of `AdjPair()` is more complicated, but simply put, it represents each adjacent pair.
+The loop is using `forall` which is proving an expression (`e<f`) holds for every `(e,f)` in this Vec. It never actually generates any code, the compiler simply verifies that, in this case, any adjacent pair will be sorted.
+
+Similar idea, The function returning an iterator in this case is `self.AdjPair()`. Notice the UpperCase on the method. This means that the method is also a property! These "property functions" also never generate any code, `AdjPair()` simply returns an expression describing every adjacent pair in this Vec. No iterator is generated at runtime.
 
 # Pre-Dep vs Dep
 
