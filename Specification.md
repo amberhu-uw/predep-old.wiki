@@ -41,6 +41,19 @@ Dep has the usual primitive types `int`, `long`, `float`, `double`
 
 Primitives all lowercase, but all user defined types like `String` and `Vec` must start with UpperCase
 
+## Mutability
+
+Variables are immutable by default in Dep. To make them mutable, add the `mut` keyword
+
+```rust
+Vec my_vec = Vec.new();
+//my_vec.push(5);
+//BAD: my_vec is immutable, push requires a mutable Vec
+Vec mut my_mut_vec = Vec.new();
+my_mut_vec.push(5);
+//OK!
+```
+
 ## Functions
 
 ```rust
