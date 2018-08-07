@@ -118,7 +118,7 @@ Note, the compiler can recognize that because the minimum value that `rand(2,100
 
 You may also be saying, "Wait, I thought Bigger takes two arguments, you only gave one...". When we defined `Bigger` the first argument was named `self` which is a special keyword making this property like a method, it infers the first argument is the value it is being defined for (e.g. the return value)
 
-## Typestate
+## Using Properties on Local Variables
 
 Properties can also be applied to normal variable decalarations
 
@@ -131,6 +131,18 @@ j = 15;
 //j = 0;
 //^^ Causes compile time error, j defies type property Bigger(i)
 ```
+
+Note that the property doesn't just have to hold true initially, it must always hold true. If the compiler cannot guarantee that all properties are true, then it will not compile.
+
+## Multiple Properties
+
+Variables can have as many properties as you want. When defining multiple properties, put a `+` between the properties
+
+```rust
+int i : Bigger(5) + Not(10) = 7;
+```
+
+We use the `+` symbol here instead of something like `,` because it would make parsing difficult in some situations. For example, using generics.
 
 # Pre-Dep vs Dep
 
