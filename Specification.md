@@ -178,6 +178,34 @@ The loop is using `forall` which is proving an expression (`e<f`) holds for ever
 
 Similar idea, The function returning an iterator in this case is `self.AdjPair()`. Notice the UpperCase on the method. This means that the method is also a property! These "property functions" also never generate any code, `AdjPair()` simply returns an expression describing every adjacent pair in this Vec. No iterator is generated at runtime.
 
+## Quicksort Implementation
+
+In case you don't know how quicksort works or forgot, here's a quick refresher. Note this is not the in-place quicksort, so it will allocate more memory. *However*, in-place quicksort is entirely possible and proveable in Dep, we may revisit it later to show properties that work on systems-style applications
+
+The pseudocode for Quicksort goes like
+```
+fn quicksort(src) -> out {
+  pivot = random element from src
+  # Base case: one element array is already sorted
+  if (src.len == 1) 
+    return src
+  left = new array
+  right = new array
+  # Split the input into values less than pivot and greater than pivot
+  foreach curr in src {
+    if (curr < pivot)
+      left.push(curr)
+    else
+      right.push(curr)
+  }
+  # Sort each half recursively
+  left = quicksort(left)
+  right = quicksort(right)
+  # Since left & right are sorted, put right on the end of left
+  return left.push(right)
+}
+```
+
 # Pre-Dep vs Dep
 
 What's the whole deal with this Pre-Dep business? Basically, I'm not 100% set on the semantics and syntax of the language, and some things are so in-flux that I'm not confident I can describe a "beta" form of the language and then just make small changes. More like I need to make an "alpha" of the language (Pre-Dep) , and then decide for real on some of the semantics which will get finalized and become the Dep language.
