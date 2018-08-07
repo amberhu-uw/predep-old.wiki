@@ -206,6 +206,28 @@ fn quicksort(src) -> out {
 }
 ```
 
+The Dep version will look like this:
+
+```rust
+fn q_sort(Vec src) -> Vec : Sorted + Map(src) {
+  int pivot = src.getRand();
+  Vec left = Vec.new();
+  Vec right = Vec.new();
+  for (int curr in src) {
+    // This compile time assertion is not necessary, just to illustrate
+    # forall e in left: e < pivot
+    # forall e in right: e >= pivot
+    if (curr < pivot) 
+      left.push(curr);
+    else 
+      right.push(curr);
+  }
+  left = q_sort(left);
+  right = q_sort(right);
+  return left.push(right);
+}
+```
+
 # Pre-Dep vs Dep
 
 What's the whole deal with this Pre-Dep business? Basically, I'm not 100% set on the semantics and syntax of the language, and some things are so in-flux that I'm not confident I can describe a "beta" form of the language and then just make small changes. More like I need to make an "alpha" of the language (Pre-Dep) , and then decide for real on some of the semantics which will get finalized and become the Dep language.
