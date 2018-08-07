@@ -250,6 +250,8 @@ The great thing is that this looks almost exactly like our pseudocode! The only 
 
 ## Property Functions
 
+## `AdjPair()`
+
 In the quicksort example, we used the property `Sorted` whose definition includes this operation on a  `Vec`
 
 ```rust 
@@ -274,6 +276,22 @@ Again, we use the `forall` syntax to make an expression, this time representing 
 ## Property Types
 
 The `prop iter` from the last section is one of actually only a handful of these property types. Because property types are only ever needed at compile-time they work closely with the language and cannot be extended by the user.
+
+## `Reorder(Vec)`
+
+```rust
+prop Reorder(Vec self, Vec src) {
+  forall e in self: e in src
+}
+```
+
+## The `in` keyword
+
+```rust
+prop fn propIter(Vec self) -> prop iter<int> {
+  forall i in self.len-1: self.arr[i]
+}
+```
 
 # Memory Management
 
