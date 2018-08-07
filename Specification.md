@@ -249,11 +249,93 @@ This is a property function, like properties it generates no run-time code and u
 
 ```rust
 prop fn AdjPair(Vec self) -> prop iter<(int, int)> {
+//                           ^^^^ not necessary, but nice if you want to be explicit
   forall i in 0..self.len-2: (self.arr[i], self.arr[i+1])
 }
 ```
 
 This property function returns a "property iterator" over the adjacent pairs in `self`. The `prop` keyword in the return type indicates that this value will never be created at run-time. `prop` values can only be returned by `prop` functions, and because of this, the `prop` in the return type is optional, but we use it to differentiate between a real, run-time iterator and a property iterator that simply represents an expression to the compiler.
+
+Again, we use the `forall` syntax to make an expression, this time representing values instead of just boolean expressions. Specifically, we are creating a set of tuples, where each one represents an adjacent pair in the `self` internal array.
+
+## Property Types
+
+The `prop iter` from the last section is one of actually only a handful of these property types. Because property types are only ever needed at compile-time they work closely with the language and cannot be extended by the user.
+
+# Memory Management
+
+This section is very volatile, and not fully decided. However, I'd like to present my tentative idea
+
+## Non-Nullable & Nullable Types
+
+By default, when you declare a variable with a non-primitive type, like `String` as shown here...
+
+```rust
+String s = "Hello";
+Vec v = Vec.new();
+```
+
+In this situation, the Type identifier on the far left was just the type name. This means that you have defined a non-nullable reference, like in Swift.
+
+```rust
+//String s = null;
+//BAD: s is non-nullable
+```
+
+Also as in Swift, null-able data types can be declared using a `?` after the type name
+
+```rust
+String? s = null;
+//OK!
+```
+
+This means that if your function might return null, the return type must be nullable
+
+```rust
+fn mightBeNull() -> String? {
+  if (rand(100) == 0)
+    null;
+  else
+    "roll again...";
+}
+```
+
+And if you have a non-nullable data type, it cannot take nullable data
+
+```rust
+//String s = mightBeNull();
+//BAD: mightBeNull returns a nullable String
+```
+
+Here we can use the reduced ternary operator (`?:`) AKA the Elvis operator to return early if this `mightBeNull()` is `null`
+
+```rust
+String s = mightBeNull() ?: return;
+```
+
+## Owned Types
+
+However, we would like introduce the concept of ownership similar to in Rust. This provides a benefit not only in the efficiency of your code, but also in its structure.
+
+I'm imagining something like 
+
+```rust
+Vec own my_vec = Vec.own();
+```
+
+Where the `Vec.own()` method returns a new owned reference to a `Vec`. You could also get a reference like
+
+```rust
+Vec own my_vec = Vec.own();
+Vec ref borrow = ref my_vec;
+```
+
+I also had another idea where there is a shortened syntax for both of these
+
+```rust
+Vec$ owned_vec = Vec.own();
+Vec& borrow = &owned_vec;
+```
 
 # Pre-Dep vs Dep
 
