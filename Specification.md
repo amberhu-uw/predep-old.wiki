@@ -64,7 +64,7 @@ fn sum(int i, int j) -> int {
 
 Return type is denoted after the `->` following the function signature. If no return type is specified, this means the function returns nothing.
 
-# Properties
+# Properties in Dep
 
 ## Zero-Cost Abstraction
 
@@ -72,7 +72,7 @@ In Dep, you can guarantee the correctness of your code without ever sacrificing 
 
 This is the core principle of Dep:
 
-**Prove your programs correct with zero-cost abstractions**
+>Prove your programs correct with zero-cost abstractions
 
 ## Function Contracts
 
