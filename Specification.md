@@ -182,6 +182,8 @@ Similar idea, The function returning an iterator in this case is `self.AdjPair()
 
 The other property of the return value is `Reorder(src)`. What this means is that all of the elements in `src` are also in the output, but not necessarily in the same order.
 
+This is important because we need to know that the function doesn't discard any values in the original input.
+
 ## Quicksort Implementation
 
 In case you don't know how quicksort works or forgot, here's a quick refresher. Note this is not the in-place quicksort, so it will allocate more memory. *However*, in-place quicksort is entirely possible and proveable in Dep, we may revisit it later to show properties that work on systems-style applications
@@ -232,6 +234,26 @@ fn q_sort(Vec src) -> Vec : Sorted + Reorder(src) {
 ```
 
 The great thing is that this looks almost exactly like our pseudocode! The only difference was the properties of the return value which we discussed earlier. Despite the fact that we just translated our pseudocode, this is all proven correct at compile-time!
+
+## Property Functions
+
+In the quicksort example, we used the property `Sorted` whose definition includes this operation on a  `Vec`
+
+```rust 
+self.AdjPair()
+```
+
+This is a property function, like properties it generates no run-time code and uses UpperCase.
+
+`AdjPair` describes every adjacent pair in a vector, let's look at its definition
+
+```rust
+prop fn AdjPair(Vec self) -> prop iter<(int, int)> {
+  forall i in 0..self.len-2: (self.arr[i], self.arr[i+1])
+}
+```
+
+This property function returns a "property iterator" over the adjacent pairs in `self`. The `prop` keyword in the return type indicates that this value will never be created at run-time. `prop` values can only be returned by `prop` functions, and because of this, the `prop` in the return type is optional, but we use it to differentiate between a real, run-time iterator and a property iterator that simply represents an expression to the compiler.
 
 # Pre-Dep vs Dep
 
