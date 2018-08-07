@@ -149,7 +149,7 @@ We use the `+` symbol here instead of something like `,` because it would make p
 Let's write quicksort. Just by compiling in Dep, it will be proven that this function is a correct implementation of a sorting function. We do this by creating a contract in the function
 
 ```rust
-fn q_sort(Vec<int> in) -> Vec<int> : Sorted + Map(in) { ... }
+fn q_sort(Vec<int> src) -> Vec<int> : Sorted + Reorder(src) { ... }
 ```
 
 Let's break down just the method signature.
@@ -158,9 +158,9 @@ First, it takes in a vector (resizing array) of ints and returns a vector of int
 
 Next, after the return type we see the colon, signaling a list of properties about the return.
 
-There are two properties of the return type, `Sorted` and `Map(in)`
+There are two properties of the return type, `Sorted` and `Reorder(in)`
 
-## Sorted
+## `Sorted` Property
 
 The Sorted property's definition looks like so
 
@@ -178,6 +178,10 @@ The loop is using `forall` which is proving an expression (`e<f`) holds for ever
 
 Similar idea, The function returning an iterator in this case is `self.AdjPair()`. Notice the UpperCase on the method. This means that the method is also a property! These "property functions" also never generate any code, `AdjPair()` simply returns an expression describing every adjacent pair in this Vec. No iterator is generated at runtime.
 
+## `Reorder(Vec)` Property
+
+The other property of the return value is `Reorder(src)`. What this means is that all of the elements in `src` are also in the output, but not necessarily in the same order.
+
 ## Quicksort Implementation
 
 In case you don't know how quicksort works or forgot, here's a quick refresher. Note this is not the in-place quicksort, so it will allocate more memory. *However*, in-place quicksort is entirely possible and proveable in Dep, we may revisit it later to show properties that work on systems-style applications
@@ -185,10 +189,10 @@ In case you don't know how quicksort works or forgot, here's a quick refresher. 
 The pseudocode for Quicksort goes like
 ```
 fn quicksort(src) -> out {
-  pivot = random element from src
-  # Base case: one element array is already sorted
-  if (src.len == 1) 
+  # Base case: one or zero element array is already sorted
+  if (src.len < 2) 
     return src
+  pivot = random element from src
   left = new array
   right = new array
   # Split the input into values less than pivot and greater than pivot
@@ -209,14 +213,13 @@ fn quicksort(src) -> out {
 The Dep version will look like this:
 
 ```rust
-fn q_sort(Vec src) -> Vec : Sorted + Map(src) {
+fn q_sort(Vec src) -> Vec : Sorted + Reorder(src) {
+  if (src.len < 2)
+    return src;
   int pivot = src.getRand();
   Vec left = Vec.new();
   Vec right = Vec.new();
   for (int curr in src) {
-    // This compile time assertion is not necessary, just to illustrate
-    # forall e in left: e < pivot
-    # forall e in right: e >= pivot
     if (curr < pivot) 
       left.push(curr);
     else 
@@ -227,6 +230,8 @@ fn q_sort(Vec src) -> Vec : Sorted + Map(src) {
   return left.push(right);
 }
 ```
+
+The great thing is that this looks almost exactly like our pseudocode! The only difference was the properties of the return value which we discussed earlier. Despite the fact that we just translated our pseudocode, this is all proven correct at compile-time!
 
 # Pre-Dep vs Dep
 
