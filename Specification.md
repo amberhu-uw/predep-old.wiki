@@ -49,13 +49,21 @@ fn sum(int i, int j) -> int {
 }
 ```
 
-
+Return type is denoted after the `->` following the function signature. If no return type is specified, this means the function returns nothing.
 
 # Properties
 
+## Zero-Cost Abstraction
+
+In Dep, you can guarantee the correctness of your code without ever sacrificing speed. Just like how the type system in C/C++ has effect on speed, properties in Dep are only checked at compile-time. 
+
+This is the core principle of Dep:
+
+**Prove your programs correct with zero-cost abstractions**
+
 ## Function Contracts
 
-How do these work? Take this function that returns the sum of its arguments
+You can specify a [precondition](https://en.wikipedia.org/wiki/Precondition) and [postcondition](https://en.wikipedia.org/wiki/Postcondition) in the method signature itself! Start with this function:
 
 ```rust
 fn sum(i32 left, i32 right) -> i32 {
@@ -63,7 +71,7 @@ fn sum(i32 left, i32 right) -> i32 {
 }
 ```
 
-We can define what properties about the result will always be true, by defining the postcondition of `sum()`. This is just a change to the method signature by adding a "property" to the return value. See that `: Sum(a,b)` after the return type? The colon operator means the following things are properties of this value. In this case, `Sum(a,b)` is a built-in property that means that this value (the one being returned) must be equivalent to the sum of its two arguments 
+We can define what about the result will always be true (AKA the postcondition). This is just a change to the method signature by adding a "property" to the return value. See that `: Sum(a,b)` after the return type? In this case, `Sum(a,b)` is a built-in property that means that this value (the one being returned) must be equivalent to the sum of its two arguments 
 
 ```rust
 fn sum(i32 a, i32 b) -> i32 : Sum(a,b) {
@@ -72,8 +80,15 @@ fn sum(i32 a, i32 b) -> i32 : Sum(a,b) {
 }
 ```
 
-Note, **properties never generate any run-time code**. This is a core principle of the language. You get all of the benefits of proving your code correct without ever having to create one. 
+## The `:` (Colon) in Dep
 
+In Dep, the colon has one, and only one, meaning: 
+
+```quote
+The properties after the colon describe the variable before the colon
+```
+
+## Making Our Own Properties
 
 That's trivial, let's try something a little more interesting. Scaling by a random number > 1
 
