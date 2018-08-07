@@ -263,7 +263,7 @@ This is a property function, like properties it generates no run-time code and u
 `AdjPair` describes every adjacent pair in a vector, let's look at its definition
 
 ```rust
-prop fn AdjPair(Vec self) -> prop iter<(int, int)> {
+prop fn AdjPair(Vec self) -> prop Iter<(int, int)> {
 //                           ^^^^ not necessary, but nice if you want to be explicit
   forall i in 0..self.len-2: (self.arr[i], self.arr[i+1])
 }
@@ -275,20 +275,29 @@ Again, we use the `forall` syntax to make an expression, this time representing 
 
 ## Property Types
 
-The `prop iter` from the last section is one of actually only a handful of these property types. Because property types are only ever needed at compile-time they work closely with the language and cannot be extended by the user.
+The `prop Iter` from the last section is one of actually only a handful of these property types. Because property types are only ever needed at compile-time they work closely with the language and cannot be extended by the user.
 
 ## `Reorder(Vec)`
 
 ```rust
 prop Reorder(Vec self, Vec src) {
-  forall e in self: e in src
+  forall e in self: e in src,
+  forall e in src: e in self
 }
 ```
 
-## The `in` keyword
+# The `in` keyword
+
+In Dep, the `in` keyword can be used both in runtime `for` loops and compile-time `forall` expressions
+
+They both call functions which can be overridden. `iter()` for `for` loops and `propIter()` for `forall` expressions
 
 ```rust
-prop fn propIter(Vec self) -> prop iter<int> {
+fn iter(Vec self) -> Iter<int>;
+```
+
+```rust
+prop fn propIter(Vec self) -> prop Iter<int> {
   forall i in self.len-1: self.arr[i]
 }
 ```
