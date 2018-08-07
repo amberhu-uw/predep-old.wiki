@@ -144,6 +144,38 @@ int i : Bigger(5) + Not(10) = 7;
 
 We use the `+` symbol here instead of something like `,` because it would make parsing difficult in some situations. For example, using generics.
 
+# The Power of Contracts
+
+Let's write quicksort. Just by compiling in Dep, it will be proven that this function is a correct implementation of a sorting function. We do this by creating a contract in the function
+
+```rust
+fn q_sort(Vec<int> in) -> Vec<int> : Sorted + Map(in) { ... }
+```
+
+Let's break down just the method signature.
+
+First, it takes in a vector (resizing array) of ints and returns a vector of ints.
+
+Next, after the return type we see the colon, signaling a list of properties about the return.
+
+There are two properties of the return type, `Sorted` and `Map(in)`
+
+## Sorted
+
+The Sorted property's definition looks like so
+
+```rust
+prop Sorted(Vec<int> self) {
+  forall (e,f) in self.AdjPair(): e < f
+}
+```
+
+The way we can read this is "Sorted is a property of Vec<int>, where for every e & f adjacent to each other, e is less than f"
+
+You may be saying, "hold on, you said that no runtime code is executed by properties, but this one has a for loop!" You are correct that there is a for loop, using the `forall` syntax, the same as if you would define an iterator loop in a real Dep function. However, there is a key difference. 
+
+The function returning an iterator in this case is `self.AdjPair()`. Notice the UpperCase on the method. This means that the method is also a property! The definition of `AdjPair()` is more complicated, but simply put, it represents each adjacent pair.
+
 # Pre-Dep vs Dep
 
 What's the whole deal with this Pre-Dep business? Basically, I'm not 100% set on the semantics and syntax of the language, and some things are so in-flux that I'm not confident I can describe a "beta" form of the language and then just make small changes. More like I need to make an "alpha" of the language (Pre-Dep) , and then decide for real on some of the semantics which will get finalized and become the Dep language.
