@@ -1,1 +1,1 @@
-The spec has been moved to http://dep-lang.github.io/book for now
+The spec has been moved to http://dep-lang.github.io/spec for now
