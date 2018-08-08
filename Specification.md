@@ -39,7 +39,7 @@ It contains:
 
 Dep has the usual primitive types `int`, `long`, `float`, `double`
 
-Primitives all lowercase, but all user defined types like `String` and `Vec` must start with UpperCase
+Primitives all lowercase, but all user defined types including standard library types like `String` and `Vec` must use UpperCase
 
 ## Mutability
 
