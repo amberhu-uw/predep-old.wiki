@@ -248,6 +248,47 @@ fn q_sort(Vec src) -> Vec : Sorted + Reorder(src) {
 
 The great thing is that this looks almost exactly like our pseudocode! The only difference was the properties of the return value which we discussed earlier. Despite the fact that we just translated our pseudocode, this is all proven correct at compile-time!
 
+This is all thanks to the property definitions of the standard library which accounts for `Vec` and `Vec.push` as well as several other implicit properties which the compiler can compose together to get our return value's properties
+
+In the next section we will talk about some of these
+
+# `Lt()` and `Geq()`
+
+These properties stand for "less than" and "greater than or equal to" respectively. The compiler automatically infers these properties to verify the postcondition.
+
+```rust
+fn Lt(Vec self, int ceil) {
+  forall e in self: e < ceil
+}
+```
+
+```rust
+fn Geq(Vec self, int floor) {
+  forall e in self: e >= floor
+}
+```
+
+These properties can be applied to prove that all the elements are less than or greater than/equal to a certain value. In this case, we are concerned with the pivot.
+
+In the for loop we can verify these properties as the loop invariant
+
+```rust
+for (int curr in src) { # left : Lt(pivot) && right : Geq(pivot)
+    if (curr < pivot) 
+        left.push(curr);
+    else 
+        right.push(curr);
+}
+```
+
+If we add these compile-time asserts to our code it will still compile because the compiler can infer that at any iteration of this loop, these two properties will hold
+
+For example, we know that at the start of the first iteration of the loop, left will be empty, meaning that all of the elements in it are less than the pivot (since there are none). 
+
+It gets more interesting when we realize that the compiler has infered that because `left` is only modified in one branch of the if statement, it can make stronger assumptions about how `left` is being modified. And indeed, `left` will only ever be modified by pushing elements less than the pivot onto the end of it.
+
+Applying the same logic we can see how `Geq()` was applied
+
 ## Property Functions
 
 ## `AdjPair()`
