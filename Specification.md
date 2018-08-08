@@ -136,8 +136,8 @@ You may also be saying, "Wait, I thought Bigger takes two arguments, you only ga
 Properties can also be applied to normal variable decalarations
 
 ```rust
-int i = 5;
-int j : Bigger(i) = 10;
+int mut i = 5;
+int mut j : Bigger(i) = 10;
 //^^ OK
 j = 15;
 //^^ Still OK
@@ -176,7 +176,7 @@ The compiler will show that all of these can be proven true at compile-time.
 
 Although hash asserts will never change your code, they *can* help the compiler. It is non-trivial for the compiler to infer the needed properties to prove your code correct, and you hash asserts can serve as sort of a hint for what properties the compiler should be keeping track of...
 
-Or not, I'm still getting to that part of the compiler.
+Or not, I'm still getting to that part of the compiler. It defintely helps the humans who read your code, though :) 
 
 # The Power of Contracts
 
