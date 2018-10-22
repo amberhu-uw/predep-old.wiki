@@ -4,7 +4,7 @@ Very work in progress, we're happy to answer questions
 
 ## Language Specification
 
-This document is super important and right now it's not super well-put together. I'm trying to make it on the wiki here.
+This document is super important and right now it's not super well-put together. The spec has now moved to the dep-lang user's spec repo. You can see it at dep-lang.github.io/spec
 
 ## Syntax
 
